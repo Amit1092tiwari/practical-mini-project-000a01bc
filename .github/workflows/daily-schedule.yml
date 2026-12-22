@@ -26,8 +26,10 @@ jobs:
 
       - name: Audit Declared Dependencies
         run: |
-          pip-audit -r requirements.txt --desc on
+          # Temporary exception: CVE-2026-137940 (Pillow ImageMath INT32_MIN / -1) has no PyPI fix
+          # released yet (latest is 13.0.0) and this repo does not use ImageMath. Remove once fixed.
+          pip-audit -r requirements.txt --desc on --ignore-vuln CVE-2026-137940
 
       - name: Audit Full Environment
         run: |
-          pip-audit --desc on
+          pip-audit --desc on --ignore-vuln CVE-2026-137940
